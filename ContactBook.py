@@ -32,7 +32,7 @@ Number = StringVar()
 
 search_var = StringVar()
 
-# ================= LISTBOX FRAME ==================
+# LISTBOX FRAME
 
 frame = Frame(root, bg="#e4dff7")
 frame.place(x=520, y=20, height=440)
@@ -74,7 +74,7 @@ bottom_btn_frame.place(x=520, y=470, width=280, height=80)
 bottom_btn_frame.grid_columnconfigure(0, weight=1)
 bottom_btn_frame.grid_columnconfigure(1, weight=1)
 
-# ================= FUNCTIONS ==================
+# FUNCTIONS
 
 def ShowContact(event):
     global current_index
@@ -241,16 +241,6 @@ def OpenWhatsApp():
     # name not found in saved list
     messagebox.showerror("Error", "Contact is not saved")
 
-# def VIEW():
-#     NAME, PHONE = contactlist[Selected()]
-#     Name.set(NAME)
-#     Number.set(PHONE)
-
-# def UpdateCount():
-#     contacts_title.config(
-#         text=f"Contacts ({len(contactlist)})"
-#     )
-
 def EXIT():
     if messagebox.askyesno("Exit", "Close Contact Book?"):
         root.destroy()
@@ -300,7 +290,7 @@ def ImportContacts():
     try:
         new_data = []
 
-        # ---------- LOAD FILE ----------
+        # LOAD FILE
         if file_path.endswith(".json"):
             with open(file_path, "r") as f:
                 new_data = json.load(f)
@@ -313,7 +303,7 @@ def ImportContacts():
                     if len(row) >= 2:
                         new_data.append([row[0].strip(), row[1].strip()])
 
-        # ---------- MERGE WITHOUT DUPLICATES ----------
+        # MERGE WITHOUT DUPLICATES
         existing_names = [c[0].lower() for c in contactlist]
         existing_numbers = [c[1] for c in contactlist]
 
@@ -362,7 +352,7 @@ def SaveContacts():
 
 Select_set()
 
-# ================= INPUT SECTION ==================
+#  INPUT SECTION 
 
 Label(root, text="Contact Book", font=("Segoe UI", 22, "bold"), bg="#eeebfd", fg="#333").place(x=40, y=10)
 
@@ -372,7 +362,7 @@ Entry(root, textvariable=Name, width=30, font=("Segoe UI", 12)).place(x=180, y=9
 Label(root, text="Contact No", font=("Segoe UI", 14), bg="#eeebfd").place(x=50, y=140)
 Entry(root, textvariable=Number, width=30, font=("Segoe UI", 12)).place(x=180, y=142)
 
-# ================= BUTTONS ==================
+#  BUTTONS 
 
 btn_style = {
     "font": ("Segoe UI", 13, "bold"),
@@ -387,8 +377,8 @@ outline_btn = {
     "width": 14,
     "bd": 1,
     "relief": "solid",
-    "bg": "#f5f7fb",      # light background
-    "fg": "#4a78c2",      # blue text
+    "bg": "#f5f7fb",      
+    "fg": "#4a78c2",      
     "activebackground": "#e8eefc",
     "activeforeground": "#2f5fb3",
     "cursor": "hand2",
@@ -403,17 +393,6 @@ Button(root, text="DELETE", bg="#ff595e", command=Delete_Entry, **btn_style).pla
 
 Button(root, text="EXIT", font=("Segoe UI", 16, "bold"), bg="#ff595e", fg="white", width=10, bd=0, cursor="hand2", command=EXIT).place(x=250, y=480)
 
-# Button(root, text="Import Data",
-#        command=ImportContacts,
-#        **outline_btn).place(x=520, y=485)
-
-# Button(root, text="Export JSON",
-#        command=ExportJSON,
-#        **outline_btn).place(x=660, y=485)
-
-# Button(root, text="Export CSV",
-#        command=ExportCSV,
-#        **outline_btn).place(x=590, y=530)
 
 Button(bottom_btn_frame,
        text="Import Data",
